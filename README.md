@@ -164,7 +164,6 @@ Full write-up: [`docs/FILE_UPLOAD_RESEARCH.md`](docs/FILE_UPLOAD_RESEARCH.md). K
 * Added `last_active_at` to the user JSON (needed for the "Last active" column).
 
 ## 9. What was left out and future improvements
-Honest list (small, so it can be added later without rework):
 * **Persistence**: in-memory store, so data resets on restart (Postgres implementation of `store.Store` + migrations is the next step; avatars → object storage).
 * **Not implemented because outside the brief's rules**: "Sign in with Microsoft" (button shown disabled), "Forgot password?", e-mail to new users ("New users get an email…": the API creates an unusable random password), Dashboard/Reports/Settings pages (nav items are placeholders).
 * **Details panel** "Recent activity" shows only what the API knows (last sign-in, last update, created); the design's role-change history and "updated by <name>" need an audit log. The 412 banner therefore says "Someone else changed…" instead of naming them.
