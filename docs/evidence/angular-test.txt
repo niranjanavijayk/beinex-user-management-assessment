@@ -1,0 +1,4 @@
+ ✓  frontend  src/app/core/guards.spec.ts (2 tests) 21ms
+ ✓  frontend  src/app/core/user.service.spec.ts (7 tests) 36ms
+ Test Files  2 passed (2)
+      Tests  9 passed (9)

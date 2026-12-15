@@ -1,0 +1,26 @@
+?   	github.com/your-org/beinex-users/backend/cmd/server	[no test files]
+--- PASS: TestAuth401 (0.05s)
+--- PASS: TestRequireRole403 (0.06s)
+--- PASS: TestBodyLimit413 (0.56s)
+--- PASS: TestRateLimit429 (0.11s)
+--- PASS: TestRateLimitWindowExpires (0.00s)
+--- PASS: TestRecoveryCleanPanic500 (0.05s)
+--- PASS: TestRequestIDAndLogger (0.05s)
+--- PASS: TestCORS (0.05s)
+--- PASS: TestCreateUser (0.06s)
+--- PASS: TestCreateValidationAndDuplicate (0.06s)
+--- PASS: TestGetUserAndETag (0.05s)
+--- PASS: TestListSearchFilterPagination (0.11s)
+--- PASS: TestPutHonoursIfMatch (0.05s)
+--- PASS: TestPatchHonoursIfMatch (0.05s)
+--- PASS: TestDeleteIsSoftAndRestorable (0.05s)
+--- PASS: TestAuthFlow (0.11s)
+--- PASS: TestAvatarLifecycle (0.11s)
+--- PASS: TestWebPSizeParser (0.00s)
+--- PASS: TestUnknownRouteJSON404 (0.05s)
+PASS
+ok  	github.com/your-org/beinex-users/backend/internal/api	(cached)
+?   	github.com/your-org/beinex-users/backend/internal/config	[no test files]
+?   	github.com/your-org/beinex-users/backend/internal/model	[no test files]
+?   	github.com/your-org/beinex-users/backend/internal/store	[no test files]
+?   	github.com/your-org/beinex-users/backend/internal/token	[no test files]
