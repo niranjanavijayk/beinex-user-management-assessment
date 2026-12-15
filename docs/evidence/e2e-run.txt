@@ -1,69 +1,69 @@
-      saved 01-login
+      saved login-desktop
 PASS  login error is one generic message
 PASS  password field cleared and focused
-      saved 02-login-error
+      saved login-invalid-credentials
 PASS  brand panel hidden below 820px
-      saved 03-login-mobile
+      saved login-mobile
 PASS  strength meter says Strong
-      saved 04-register-photo-strength
+      saved registration-photo-password-strength
 PASS  duplicate email shown under the email field
 PASS  password mismatch / weak password / terms errors
-      saved 05-register-errors
+      saved registration-validation-errors
 PASS  registration signs the user in and lands on /users
 PASS  authGuard redirects to /login?returnUrl=
       url: http://localhost:4200/login?returnUrl=%2Fusers%2Fnew
 PASS  after login the user returns to the page they wanted
 PASS  manager can open Add user (roleGuard allows)
-      saved 06-guard-return-url-manager-add-panel
+      saved guard-return-url-manager-add-user
 PASS  session survives a page reload
 PASS  guestGuard bounces a signed-in user from /login to /users
 PASS  member sees no Add user button
 PASS  member's row menu only has View profile
-      saved 07-member-readonly-menu
+      saved member-read-only-actions
 PASS  roleGuard sends a member to /forbidden
-      saved 08-member-forbidden
+      saved member-forbidden-route
 PASS  summary cards and 6 rows per page
-      saved 09-user-list
+      saved users-list-overview
 PASS  pagination moves to page 2
-      saved 11-pagination-page-2
+      saved users-pagination-page-2
 PASS  role + status filters narrow the list
-      saved 12-filtered-admin-manager-active
+      saved users-filtered-admin-manager-active
 PASS  empty state repeats the search term
-      saved 13-empty-state
+      saved users-empty-search-state
 PASS  search finds by name
-      saved 14-details-panel
-      saved 15-add-panel-empty
-      saved 16-add-panel-client-validation
+      saved user-details-panel
+      saved user-create-form-empty
+      saved user-create-validation-errors
 PASS  duplicate email on create → 422 field error
-      saved 17-add-panel-duplicate-email
-      saved 18-add-panel-filled-with-photo
+      saved user-create-duplicate-email
+      saved user-create-with-photo
 PASS  new user appears at the top
 PASS  toast after create
-      saved 19-created-toast-top-of-list
+      saved user-create-success-toast
 PASS  summary count updated (26)
 PASS  unsavedChangesGuard asks 'Discard changes?'
-      saved 20-discard-changes-modal
-      saved 21-row-menu-admin
+      saved unsaved-changes-confirmation
+      saved admin-user-actions-menu
 PASS  changed fields are marked
-      saved 22-edit-panel-changed-fields
+      saved user-edit-changed-fields
 PASS  stale save → 412 conflict banner
 PASS  edits are kept after the conflict
-      saved 23-edit-conflict-412
+      saved user-edit-version-conflict
 PASS  reload keeps the user's edits
-      saved 24-edit-saved-toast
+      saved user-edit-success-toast
 PASS  dragging state
 PASS  upload shows progress
 PASS  non-image rejected by its bytes
 PASS  file over 2 MB rejected
-      saved 26-photo-in-edit-panel
+      saved user-edit-photo-size-error
 PASS  uploaded photo shows in the list
-      saved 27-activate-toast
+      saved user-activation-success-toast
 PASS  confirm names the user and focus starts on Cancel
-      saved 28-delete-confirm-modal
+      saved user-delete-confirmation
 PASS  row removed and toast offers Undo
-      saved 29-deleted-toast-undo
+      saved user-delete-undo-toast
 PASS  Undo restores the user
 PASS  6th login attempt in a minute is rate limited (429)
-      saved 30-login-rate-limited
+      saved login-rate-limit-error
 
 38/38 checks passed

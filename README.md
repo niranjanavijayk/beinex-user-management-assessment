@@ -92,34 +92,34 @@ frontend/src/app
 ### Part C, screens
 | Requirement (brief §) | Proof |
 |---|---|
-| **Login** (Fig 1), responsive: brand panel hidden < 820 px (§9) | ![login](docs/screenshots/01-login.png) ![mobile](docs/screenshots/03-login-mobile.png) |
-| **Login error**: one message for wrong email *or* password, password cleared + focused (Fig 2) | ![login error](docs/screenshots/02-login-error.png) |
-| **Registration** with optional photo and strength meter (Fig 3) | ![register](docs/screenshots/04-register-photo-strength.png) |
-| **Registration errors**: email taken, passwords differ, weak password, terms (Fig 4) | ![register errors](docs/screenshots/05-register-errors.png) |
-| **User list**: summary counts, search, filters, pagination (Fig 5) | ![list](docs/screenshots/09-user-list.png) ![detail](docs/screenshots/10-user-list-detail.png) |
-| **Pagination** (cursor-based) | ![page 2](docs/screenshots/11-pagination-page-2.png) |
-| **Filtered** Role = Admin, Manager + Status = Active with Clear (Fig 6a) | ![filtered](docs/screenshots/12-filtered-admin-manager-active.png) |
-| **Empty state** repeats the search term (Fig 6b) | ![empty](docs/screenshots/13-empty-state.png) |
-| **Read one**: details panel (Fig 7b) | ![details](docs/screenshots/14-details-panel.png) |
-| **Create**: Add panel (Fig 7a), client validation, server 422 duplicate-email field error | ![add](docs/screenshots/15-add-panel-empty.png) ![client validation](docs/screenshots/16-add-panel-client-validation.png) ![duplicate](docs/screenshots/17-add-panel-duplicate-email.png) |
-| Create with photo → new user **at the top**, toast, counts refreshed | ![filled](docs/screenshots/18-add-panel-filled-with-photo.png) ![created](docs/screenshots/19-created-toast-top-of-list.png) |
-| **Unsaved changes** guard: "Discard changes?" (Esc / ✕ / Cancel) | ![discard](docs/screenshots/20-discard-changes-modal.png) |
-| **Row menu** with Delete last, in red (Fig 9a) | ![menu](docs/screenshots/21-row-menu-admin.png) |
-| **Update**: changed fields marked "Changed" (Fig 8a) | ![changed](docs/screenshots/22-edit-panel-changed-fields.png) |
-| **412 conflict** banner, edits kept (Fig 8b); "Reload latest" refreshes untouched fields only | ![412](docs/screenshots/23-edit-conflict-412.png) ![saved](docs/screenshots/24-edit-saved-toast.png) |
-| **Activate / Deactivate** via PATCH, with toast | ![activate](docs/screenshots/27-activate-toast.png) |
-| **Delete**: confirm modal naming the user, focus on Cancel (Fig 9b) → row removed → toast with **Undo** (Fig 9c) | ![confirm](docs/screenshots/28-delete-confirm-modal.png) ![undo](docs/screenshots/29-deleted-toast-undo.png) |
-| **Members** see no Add/Edit/Delete controls | ![member menu](docs/screenshots/07-member-readonly-menu.png) |
-| `roleGuard` → `/forbidden` for a member opening `/users/new` | ![forbidden](docs/screenshots/08-member-forbidden.png) |
-| `authGuard` → `/login?returnUrl=%2Fusers%2Fnew`, then back after sign-in | ![return](docs/screenshots/06-guard-return-url-manager-add-panel.png) |
-| **429 rate limit** on login (6th attempt in a minute) | ![429](docs/screenshots/30-login-rate-limited.png) |
+| **Login** (Fig 1), responsive: brand panel hidden < 820 px (§9) | ![login](docs/screenshots/login-desktop.png) ![mobile](docs/screenshots/login-mobile.png) |
+| **Login error**: one message for wrong email *or* password, password cleared + focused (Fig 2) | ![login error](docs/screenshots/login-invalid-credentials.png) |
+| **Registration** with optional photo and strength meter (Fig 3) | ![register](docs/screenshots/registration-photo-password-strength.png) |
+| **Registration errors**: email taken, passwords differ, weak password, terms (Fig 4) | ![register errors](docs/screenshots/registration-validation-errors.png) |
+| **User list**: summary counts, search, filters, pagination (Fig 5) | ![list](docs/screenshots/users-list-overview.png) ![detail](docs/screenshots/users-list-row-detail.png) |
+| **Pagination** (cursor-based) | ![page 2](docs/screenshots/users-pagination-page-2.png) |
+| **Filtered** Role = Admin, Manager + Status = Active with Clear (Fig 6a) | ![filtered](docs/screenshots/users-filtered-admin-manager-active.png) |
+| **Empty state** repeats the search term (Fig 6b) | ![empty](docs/screenshots/users-empty-search-state.png) |
+| **Read one**: details panel (Fig 7b) | ![details](docs/screenshots/user-details-panel.png) |
+| **Create**: Add panel (Fig 7a), client validation, server 422 duplicate-email field error | ![add](docs/screenshots/user-create-form-empty.png) ![client validation](docs/screenshots/user-create-validation-errors.png) ![duplicate](docs/screenshots/user-create-duplicate-email.png) |
+| Create with photo → new user **at the top**, toast, counts refreshed | ![filled](docs/screenshots/user-create-with-photo.png) ![created](docs/screenshots/user-create-success-toast.png) |
+| **Unsaved changes** guard: "Discard changes?" (Esc / ✕ / Cancel) | ![discard](docs/screenshots/unsaved-changes-confirmation.png) |
+| **Row menu** with Delete last, in red (Fig 9a) | ![menu](docs/screenshots/admin-user-actions-menu.png) |
+| **Update**: changed fields marked "Changed" (Fig 8a) | ![changed](docs/screenshots/user-edit-changed-fields.png) |
+| **412 conflict** banner, edits kept (Fig 8b); "Reload latest" refreshes untouched fields only | ![412](docs/screenshots/user-edit-version-conflict.png) ![saved](docs/screenshots/user-edit-success-toast.png) |
+| **Activate / Deactivate** via PATCH, with toast | ![activate](docs/screenshots/user-activation-success-toast.png) |
+| **Delete**: confirm modal naming the user, focus on Cancel (Fig 9b) → row removed → toast with **Undo** (Fig 9c) | ![confirm](docs/screenshots/user-delete-confirmation.png) ![undo](docs/screenshots/user-delete-undo-toast.png) |
+| **Members** see no Add/Edit/Delete controls | ![member menu](docs/screenshots/member-read-only-actions.png) |
+| `roleGuard` → `/forbidden` for a member opening `/users/new` | ![forbidden](docs/screenshots/member-forbidden-route.png) |
+| `authGuard` → `/login?returnUrl=%2Fusers%2Fnew`, then back after sign-in | ![return](docs/screenshots/guard-return-url-manager-add-user.png) |
+| **429 rate limit** on login (6th attempt in a minute) | ![429](docs/screenshots/login-rate-limit-error.png) |
 
 ### Photo upload component, the five states of Figure 10 (§11)
 | 1 Empty | 2 Dragging over | 3 Uploading (progress) | 4 Done | 5 Rejected |
 |---|---|---|---|---|
-| ![](docs/screenshots/25a-photo-1-empty.png) | ![](docs/screenshots/25b-photo-2-dragging.png) | ![](docs/screenshots/25c-photo-3-uploading.png) | ![](docs/screenshots/25d-photo-4-done.png) | ![](docs/screenshots/25e-photo-5-rejected.png) |
+| ![](docs/screenshots/photo-upload-empty.png) | ![](docs/screenshots/photo-upload-dragging.png) | ![](docs/screenshots/photo-upload-progress.png) | ![](docs/screenshots/photo-upload-success.png) | ![](docs/screenshots/photo-upload-rejected.png) |
 
-State 3 was captured with the network throttled to 90 KB/s. In the Edit panel: ![photo in edit panel](docs/screenshots/26-photo-in-edit-panel.png)
+State 3 was captured with the network throttled to 90 KB/s. In the Edit panel: ![photo in edit panel](docs/screenshots/user-edit-photo-size-error.png)
 (a 1200×1200 noise PNG over 2 MB is rejected: "too large").
 
 ### Rules from the brief, checklist
@@ -128,14 +128,14 @@ State 3 was captured with the network throttled to 90 KB/s. In the Edit panel: !
 | Users REST + status codes, soft delete | `api/users.go`, `store/store.go` | `users_test.go` |
 | Server validation, 422 with `fields`, duplicate email is a field error | `model/user.go` | `TestCreateValidationAndDuplicate` |
 | Search `q`, filters `role`/`status`, cursor pagination, `X-Total-Count` | `store.List` | `TestListSearchFilterPagination` |
-| ETag + `If-Match` → 412 (PUT and PATCH) | `users.go` | `TestPutHonoursIfMatch`, `TestPatchHonoursIfMatch`, screenshot 23 |
+| ETag + `If-Match` → 412 (PUT and PATCH) | `users.go` | `TestPutHonoursIfMatch`, `TestPatchHonoursIfMatch`, [version conflict](docs/screenshots/user-edit-version-conflict.png) |
 | bcrypt, JWT, same 401 for wrong email/password, `me`, `logout` revokes | `auth.go`, `token/jwt.go` | `TestAuthFlow` |
 | Middleware: Recovery (clean 500), RequestID, Logger, CORS, Auth, RequireRole, BodyLimit, RateLimit | `middleware.go` | `middleware_test.go` |
 | Photo endpoint (bytes-checked type, 2 MB → 413, self/admin only) | `avatar.go` | `TestAvatarLifecycle`, `TestBodyLimit413` |
 | Components never read the token/role: use `AuthService` | `core/auth.service.ts` | code search: only `AuthService` touches storage |
-| `authGuard`, `guestGuard`, `roleGuard` (CanMatchFn), `unsavedChangesGuard` | `core/guards.ts` | `guards.spec.ts` + screenshots 06, 08, 20 |
+| `authGuard`, `guestGuard`, `roleGuard` (CanMatchFn), `unsavedChangesGuard` | `core/guards.ts` | `guards.spec.ts`; [return URL](docs/screenshots/guard-return-url-manager-add-user.png), [forbidden route](docs/screenshots/member-forbidden-route.png), and [unsaved changes](docs/screenshots/unsaved-changes-confirmation.png) |
 | `authInterceptor` (API only), `errorInterceptor` (401 → login, 403/5xx/offline toast, 422 → form), progress bar | `core/interceptors.ts` | code + e2e |
-| Reactive Forms with the same rules as the server; 422 under each field; busy labels ("Signing in…", "Adding…") | `core/validators.ts`, components | screenshots 16, 17 |
+| Reactive Forms with the same rules as the server; 422 under each field; busy labels ("Signing in…", "Adding…") | `core/validators.ts`, components | [client validation](docs/screenshots/user-create-validation-errors.png), [duplicate email](docs/screenshots/user-create-duplicate-email.png) |
 | `UserService`: list/get/create/replace/patch/remove/uploadAvatar, `If-Match`, `X-Total-Count` | `core/user.service.ts` | `user.service.spec.ts` |
 
 ## 6. File-upload research (summary)
