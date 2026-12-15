@@ -8,7 +8,7 @@ cursor-based search and pagination, optimistic concurrency, profile-photo upload
 ## Contents
 1. [Quick start](#1-quick-start-under-5-minutes)
 2. [Environment variables](#2-environment-variables)
-3. [Technology choices](#3-technology-choices)
+3. [Technology stack and assessment alignment](#3-technology-stack-and-assessment-alignment)
 4. [Architecture](#4-architecture)
 5. [Assessment coverage and screenshots](#5-assessment-coverage-and-screenshots)
 6. [File-upload research](#6-file-upload-research-summary)
@@ -56,10 +56,10 @@ Read by `backend/internal/config` (no secrets in git; see `backend/.env.example`
 The frontend needs none: it calls `/api/...` on its own origin. `frontend/proxy.conf.json` points the dev server at `localhost:8080`.
 In production serve the built app and the API behind one reverse proxy under the same origin.
 
-## 3. Technology choices
+## 3. Technology stack and assessment alignment
 The brief explicitly allows `net/http` and an in-memory store. I chose those to keep the assessment self-contained, while retaining a persistence interface so a database implementation can be added without coupling it to the HTTP handlers:
 
-| Brief says | Used | Notes |
+| Assessment requirement | Implementation | Rationale |
 |---|---|---|
 | Go 1.25+ with Gin, chi **or net/http** | **`net/http`** (Go 1.22+ method/path patterns) | Uses `golang.org/x/crypto` for bcrypt and the standard library for JWT. Switching to Gin would require adapting the handler and middleware interfaces; it is not required by the brief. |
 | Any DB **or in-memory store** | In-memory behind a `store.Store` interface | Layered: `api (HTTP) → store (interface) → memory`. A Postgres implementation is a drop-in |
