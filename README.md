@@ -3,8 +3,7 @@
 Full-stack assessment project with a Go REST API and an Angular 21 frontend. Features include authentication, user management,
 cursor-based search and pagination, optimistic concurrency, profile-photo uploads, middleware, route guards, and interceptors.
 
-**Validation:** 19 Go tests with the race detector, 9 Angular unit tests, and 38 end-to-end checks.
-See the [test evidence](docs/evidence/).
+**Validation:** 19 Go tests passed with the race detector, 9 Angular unit tests passed, and 38 end-to-end checks passed. [Test reports and evidence](https://github.com/niranjanavijayk/beinex-user-management-assessment/tree/main/docs/evidence).
 
 ## Contents
 1. [Quick start](#1-quick-start-under-5-minutes)
