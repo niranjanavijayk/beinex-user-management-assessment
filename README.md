@@ -90,9 +90,9 @@ frontend/src/app
 
 ## 5. Assessment coverage and screenshots
 ### Part C, screens
-| Requirement (brief §) | Proof |
+| Requirement (brief section) | Proof |
 |---|---|
-| **Login** (Fig 1), responsive: brand panel hidden < 820 px (§9) | ![login](docs/screenshots/login-desktop.png) ![mobile](docs/screenshots/login-mobile.png) |
+| **Login** (Fig 1), responsive: brand panel hidden < 820 px (Section 9) | ![login](docs/screenshots/login-desktop.png) ![mobile](docs/screenshots/login-mobile.png) |
 | **Login error**: one message for wrong email *or* password, password cleared + focused (Fig 2) | ![login error](docs/screenshots/login-invalid-credentials.png) |
 | **Registration** with optional photo and strength meter (Fig 3) | ![register](docs/screenshots/registration-photo-password-strength.png) |
 | **Registration errors**: email taken, passwords differ, weak password, terms (Fig 4) | ![register errors](docs/screenshots/registration-validation-errors.png) |
@@ -114,7 +114,7 @@ frontend/src/app
 | `authGuard` → `/login?returnUrl=%2Fusers%2Fnew`, then back after sign-in | ![return](docs/screenshots/guard-return-url-manager-add-user.png) |
 | **429 rate limit** on login (6th attempt in a minute) | ![429](docs/screenshots/login-rate-limit-error.png) |
 
-### Photo upload component, the five states of Figure 10 (§11)
+### Photo upload component, the five states of Figure 10 (Section 11)
 | 1 Empty | 2 Dragging over | 3 Uploading (progress) | 4 Done | 5 Rejected |
 |---|---|---|---|---|
 | ![](docs/screenshots/photo-upload-empty.png) | ![](docs/screenshots/photo-upload-dragging.png) | ![](docs/screenshots/photo-upload-progress.png) | ![](docs/screenshots/photo-upload-success.png) | ![](docs/screenshots/photo-upload-rejected.png) |
