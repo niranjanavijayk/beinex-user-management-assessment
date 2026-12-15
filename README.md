@@ -1,18 +1,21 @@
-# Beinex User Management: Go REST API + Angular 21
+# User Management Application
 
-A user-management application built exactly to the assessment brief: a **Go API** (`backend/`) and an **Angular 21** app (`frontend/`)
-in one repository. Sign in / sign up, user list with summary counts, search, filters and cursor pagination, full CRUD from side
-panels, optimistic concurrency (ETag / `If-Match`), one reusable photo-upload component, Go middleware and Angular guards/interceptors.
+Full-stack assessment project with a Go REST API and an Angular 21 frontend. Features include authentication, user management,
+cursor-based search and pagination, optimistic concurrency, profile-photo uploads, middleware, route guards, and interceptors.
 
-> **Proof**: every feature below has a screenshot taken from the **running app** by `scripts/capture_screenshots.py`
-> (38 automated end-to-end checks, all passing: [`docs/evidence/e2e-run.txt`](docs/evidence/e2e-run.txt)).
-> Test output: [`go-test.txt`](docs/evidence/go-test.txt) (19 Go tests, `-race`) · [`angular-test.txt`](docs/evidence/angular-test.txt) (9 Angular tests).
-> File-upload research: [`docs/FILE_UPLOAD_RESEARCH.md`](docs/FILE_UPLOAD_RESEARCH.md).
+**Validation:** 19 Go tests with the race detector, 9 Angular unit tests, and 38 end-to-end checks.
+See the [test evidence](docs/evidence/).
 
 ## Contents
-1. [Quick start (under 5 minutes)](#1-quick-start-under-5-minutes) · 2. [Environment variables](#2-environment-variables) · 3. [Technology choices](#3-technology-choices)
-4. [Architecture](#4-architecture) · 5. [Requirement → proof](#5-requirement--proof-with-screenshots) · 6. [File-upload research](#6-file-upload-research-summary)
-7. [Tests](#7-tests) · 8. [Design decisions](#8-main-design-decisions) · 9. [Left out / improvements](#9-what-was-left-out-and-future-improvements) · 10. [Regenerating screenshots](#10-regenerating-the-screenshots) · 11. [Troubleshooting](#11-troubleshooting)
+1. [Quick start](#1-quick-start-under-5-minutes)
+2. [Environment variables](#2-environment-variables)
+3. [Technology choices](#3-technology-choices)
+4. [Architecture](#4-architecture)
+5. [Assessment coverage and screenshots](#5-assessment-coverage-and-screenshots)
+6. [File-upload research](#6-file-upload-research-summary)
+7. [Tests](#7-tests)
+8. [Design decisions](#8-main-design-decisions)
+9. [Production readiness and future improvements](#9-production-readiness-and-future-improvements)
 
 ---
 ## 1. Quick start (under 5 minutes)
@@ -59,7 +62,7 @@ The brief explicitly allows `net/http` and an in-memory store. I chose those to 
 
 | Brief says | Used | Notes |
 |---|---|---|
-| Go 1.25+ with Gin, chi **or net/http** | **`net/http`** (Go 1.22+ method/path patterns) | Only third-party Go dependency: `golang.org/x/crypto` (bcrypt). JWT HS256 is ~40 lines of stdlib. Swapping to Gin later only touches `server.go` |
+| Go 1.25+ with Gin, chi **or net/http** | **`net/http`** (Go 1.22+ method/path patterns) | Uses `golang.org/x/crypto` for bcrypt and the standard library for JWT. Switching to Gin would require adapting the handler and middleware interfaces; it is not required by the brief. |
 | Any DB **or in-memory store** | In-memory behind a `store.Store` interface | Layered: `api (HTTP) → store (interface) → memory`. A Postgres implementation is a drop-in |
 | Angular 21: standalone, signals, Reactive Forms, lazy routes | Exactly that (zoneless, `OnPush`, signal state, `loadComponent`) | Verified building with Angular 21.2 |
 | Poppins + Beinex colours | Self-hosted Poppins via `@fontsource/poppins`; tokens from Appendix A3 as CSS variables | Works offline |
@@ -86,7 +89,7 @@ frontend/src/app
 **API** (all under `/api/v1`, errors always `{"error":{"code","message","fields?"}}`): `POST /auth/register|login|logout`, `GET /auth/me`,
 `GET|POST /users`, `GET|PUT|PATCH|DELETE /users/:id`, `PUT|GET|DELETE /users/:id/avatar`, plus one extension `POST /users/:id/restore` (powers **Undo**).
 
-## 5. Requirement → proof (with screenshots)
+## 5. Assessment coverage and screenshots
 ### Part C, screens
 | Requirement (brief §) | Proof |
 |---|---|
@@ -137,7 +140,7 @@ State 3 was captured with the network throttled to 90 KB/s. In the Edit panel: !
 | `UserService`: list/get/create/replace/patch/remove/uploadAvatar, `If-Match`, `X-Total-Count` | `core/user.service.ts` | `user.service.spec.ts` |
 
 ## 6. File-upload research (summary)
-Full write-up: [`docs/FILE_UPLOAD_RESEARCH.md`](docs/FILE_UPLOAD_RESEARCH.md). Key findings, all implemented:
+Key findings and implementation:
 * **multipart/form-data** over Base64-JSON (33 % bigger, no progress) and raw bodies; pre-signed URLs are the scale-up path.
 * **Never trust the file name or the client `Content-Type`**: detect JPEG/PNG/WebP by **magic bytes**, then prove the header parses (`image.DecodeConfig`; hand-parsed WebP chunk) and check ≥ 128×128. Served back with the detected type + `nosniff`; SVG refused.
 * **Limits before parsing**: `Content-Length` pre-check + `http.MaxBytesReader` (covers chunked bodies) → **413**; `ParseMultipartForm(1 MB)` spills big parts to disk.
@@ -163,8 +166,8 @@ Full write-up: [`docs/FILE_UPLOAD_RESEARCH.md`](docs/FILE_UPLOAD_RESEARCH.md). K
 * **Open-redirect safe**: login only follows a `returnUrl` that starts with `/` and not `//`.
 * Added `last_active_at` to the user JSON (needed for the "Last active" column).
 
-## 9. What was left out and future improvements
-Honest list (small, so it can be added later without rework):
+## 9. Production readiness and future improvements
+The following items are outside the assessment scope or require production infrastructure:
 * **Persistence**: in-memory store, so data resets on restart (Postgres implementation of `store.Store` + migrations is the next step; avatars → object storage).
 * **Not implemented because outside the brief's rules**: "Sign in with Microsoft" (button shown disabled), "Forgot password?", e-mail to new users ("New users get an email…": the API creates an unusable random password), Dashboard/Reports/Settings pages (nav items are placeholders).
 * **Details panel** "Recent activity" shows only what the API knows (last sign-in, last update, created); the design's role-change history and "updated by <name>" need an audit log. The 412 banner therefore says "Someone else changed…" instead of naming them.
@@ -184,20 +187,3 @@ The assessment explicitly permits `net/http` and in-memory storage. The choices 
 | Security | bcrypt, signed expiring JWTs, account/role re-checks, route-level authorization, request/body limits, rate limits, byte-sniffed image allow-list, and `nosniff`. No real credentials are checked in. | Replace browser-readable local/session-storage tokens with a secure HttpOnly cookie/BFF design plus CSRF protection (or document an XSS/CSP threat model); move rate limits and revocation to shared infrastructure; add key rotation, dependency review, and upload malware scanning/re-encoding. |
 | Performance | Cursor pagination, bounded upload bodies, bounded HTTP timeouts, lazy routes, and independent photo fetching. | The memory store scans/sorts the full user set and keeps avatars in process memory. Use indexed PostgreSQL keyset queries, object storage/CDN for photos, then benchmark and profile before adding caches. |
 | Technical decisions | The brief permits standard-library `net/http` and memory storage; using them keeps the assessment small while the `Store` interface preserves a database seam. The trade-offs are recorded here rather than presenting unneeded stack changes as requirements. | For a real deployment, replace the custom demo JWT implementation with a maintained, reviewed library and add deployment architecture, observability, backup/restore, and failure-recovery procedures. |
-
-## 10. Regenerating the screenshots
-With a **fresh** API process (the script uses the login rate-limit window) and the Angular dev server running:
-```bash
-pip install playwright && playwright install chromium
-python3 scripts/capture_screenshots.py      # writes docs/screenshots/*.png, prints PASS/FAIL for 38 checks
-```
-**Manual screenshot guide** (if you prefer to take them yourself): browser at 1440×900; sign in as admin; capture in the order of the table in §5; for the five photo states open *Edit user* for a user without a photo, then: (1) nothing selected, (2) drag any image over the box, (3) pick a large PNG with DevTools → Network → throttling "Slow 3G", (4) wait for completion, (5) choose any `.pdf`.
-
-## 11. Troubleshooting
-| Symptom | Fix |
-|---|---|
-| `missing go.sum entry` | run `go mod tidy` in `backend/` once |
-| Login says "Too many attempts" | login/register allow 5 requests/min/IP by design; wait a minute |
-| Everything signs out after API restart | set a fixed `JWT_SECRET` in `.env` |
-| `/api` 404 or network error in the browser | start the API first; use `npm start` (it enables the proxy), not a plain static server |
-| Users list empty | set `SEED_DEMO_USERS=true` or add users |
